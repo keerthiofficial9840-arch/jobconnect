@@ -22,10 +22,11 @@ import com.jobconnect.entity.User;
 
 @RestController
 @RequestMapping("/api/saved-jobs")
-@CrossOrigin(origins = {
+@CrossOrigin(originPatterns = {
     "http://localhost:3000",
     "http://localhost:5173",
-    "https://keerthiofficial9840-arch.github.io"
+    "https://keerthiofficial9840-arch.github.io",
+    "https://*.vercel.app"
 })
 public class SavedJobController {
 

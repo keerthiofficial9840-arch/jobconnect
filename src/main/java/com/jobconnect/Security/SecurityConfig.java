@@ -36,7 +36,8 @@ public class SecurityConfig {
         config.setAllowedOriginPatterns(List.of(
             "http://localhost:5173",
             "http://localhost:3000",
-            "https://keerthiofficial9840-arch.github.io"
+            "https://keerthiofficial9840-arch.github.io",
+            "https://*.vercel.app"
         ));
 
         config.setAllowedMethods(List.of(
