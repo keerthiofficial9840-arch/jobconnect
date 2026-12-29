@@ -67,6 +67,7 @@ public class AuthService {
                 passwordEncoder.encode(request.getPassword())
         );
         user.setphone(request.getPhone());
+        user.setLocation(request.getLocation());
         user.setrole(role);
 
         User savedUser = userRepository.save(user);
