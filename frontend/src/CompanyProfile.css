@@ -1,0 +1,267 @@
+
+/* My Company Profile */
+
+.my-company-profile {
+  min-height: 100vh;
+  padding: 35px;
+  background: #f4f7fc;
+  font-family: Arial, sans-serif;
+  color: #1e293b;
+}
+
+.my-company-container {
+  max-width: 1100px;
+  margin: auto;
+}
+
+/* Header */
+
+.company-page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+.company-page-header h1 {
+  font-size: 28px;
+  color: #172554;
+  margin: 0;
+}
+
+.company-page-header p {
+  color: #64748b;
+  margin-top: 8px;
+}
+
+/* Main Card */
+
+.company-profile-card {
+  background: white;
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+}
+
+/* Company Banner */
+
+.company-profile-banner {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  padding: 25px;
+  background: linear-gradient(135deg, #eff6ff, #f8fafc);
+  border-radius: 12px;
+  margin-bottom: 30px;
+}
+
+.company-profile-logo {
+  width: 105px;
+  height: 105px;
+  min-width: 105px;
+  border-radius: 15px;
+  background: #dbeafe;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 45px;
+  overflow: hidden;
+  border: 2px solid #bfdbfe;
+}
+
+.company-profile-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.company-banner-info h2 {
+  font-size: 24px;
+  color: #172554;
+  margin: 0 0 8px;
+}
+
+.company-banner-info p {
+  color: #2563eb;
+  font-weight: 600;
+  margin: 5px 0;
+}
+
+.company-banner-info span {
+  color: #64748b;
+  font-size: 14px;
+}
+
+/* Section Heading */
+
+.company-section-heading {
+  font-size: 20px;
+  color: #172554;
+  margin-bottom: 22px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+/* Form Grid */
+
+.company-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+}
+
+.company-input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.company-input-group.full-width {
+  grid-column: 1 / -1;
+}
+
+.company-input-group label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #334155;
+}
+
+.company-input-group input,
+.company-input-group select,
+.company-input-group textarea {
+  width: 100%;
+  padding: 13px 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 14px;
+  color: #1e293b;
+  background: #fff;
+  outline: none;
+  box-sizing: border-box;
+  transition: 0.2s ease;
+}
+
+.company-input-group input:focus,
+.company-input-group select:focus,
+.company-input-group textarea:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.company-input-group input:disabled,
+.company-input-group select:disabled,
+.company-input-group textarea:disabled {
+  background: #f8fafc;
+  color: #475569;
+  cursor: not-allowed;
+}
+
+.company-input-group textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+/* Buttons */
+
+.company-edit-btn,
+.company-save-btn,
+.company-cancel-btn {
+  padding: 12px 22px;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.company-edit-btn {
+  background: #2563eb;
+  color: white;
+}
+
+.company-edit-btn:hover {
+  background: #1d4ed8;
+}
+
+.company-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid #e2e8f0;
+}
+
+.company-save-btn {
+  background: #2563eb;
+  color: white;
+}
+
+.company-save-btn:hover {
+  background: #1d4ed8;
+}
+
+.company-cancel-btn {
+  background: #e2e8f0;
+  color: #334155;
+}
+
+.company-cancel-btn:hover {
+  background: #cbd5e1;
+}
+
+/* Responsive Design */
+
+@media (max-width: 768px) {
+  .my-company-profile {
+    padding: 18px;
+  }
+
+  .company-profile-card {
+    padding: 20px;
+  }
+
+  .company-page-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 15px;
+  }
+
+  .company-profile-banner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .company-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .company-input-group.full-width {
+    grid-column: auto;
+  }
+
+  .company-form-actions {
+    flex-direction: column;
+  }
+
+  .company-edit-btn,
+  .company-save-btn,
+  .company-cancel-btn {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .company-page-header h1 {
+    font-size: 23px;
+  }
+
+  .company-profile-banner {
+    padding: 18px;
+  }
+
+  .company-banner-info h2 {
+    font-size: 20px;
+  }
+}
