@@ -18,7 +18,11 @@ import com.jobconnect.entity.Notification;
 
 @RestController
 @RequestMapping("/api/notifications")
-@CrossOrigin(origins = "http://localhost:5173")
+@CrossOrigin(origins = {
+    "http://localhost:3000",
+    "http://localhost:5173",
+    "https://keerthiofficial9840-arch.github.io"
+})
 public class NotificationController {
 
     private final NotificationService notificationService;

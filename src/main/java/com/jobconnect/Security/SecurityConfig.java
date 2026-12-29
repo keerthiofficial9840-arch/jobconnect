@@ -35,7 +35,8 @@ public class SecurityConfig {
 
         config.setAllowedOriginPatterns(List.of(
             "http://localhost:5173",
-            "http://localhost:3000"
+            "http://localhost:3000",
+            "https://keerthiofficial9840-arch.github.io"
         ));
 
         config.setAllowedMethods(List.of(

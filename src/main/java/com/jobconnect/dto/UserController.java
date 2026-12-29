@@ -34,7 +34,8 @@ import com.jobconnect.entity.User;
 @RequestMapping("/api/users")
 @CrossOrigin(origins = {
     "http://localhost:3000",
-    "http://localhost:5173"
+    "http://localhost:5173",
+    "https://keerthiofficial9840-arch.github.io"
 })
 public class UserController {
 

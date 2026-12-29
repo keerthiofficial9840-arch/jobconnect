@@ -14,7 +14,8 @@ import com.jobconnect.AuthService;
 @RequestMapping("/api/auth")
 @CrossOrigin(origins = {
     "http://localhost:3000",
-    "http://localhost:5173"
+    "http://localhost:5173",
+    "https://keerthiofficial9840-arch.github.io"
 })
 public class AuthController {
 

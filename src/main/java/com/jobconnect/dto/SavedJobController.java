@@ -22,7 +22,11 @@ import com.jobconnect.entity.User;
 
 @RestController
 @RequestMapping("/api/saved-jobs")
-@CrossOrigin(origins = "http://localhost:5173")
+@CrossOrigin(origins = {
+    "http://localhost:3000",
+    "http://localhost:5173",
+    "https://keerthiofficial9840-arch.github.io"
+})
 public class SavedJobController {
 
     private final SavedJobRepository savedJobRepository;

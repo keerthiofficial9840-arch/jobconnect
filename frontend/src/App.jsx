@@ -1,6 +1,7 @@
 
 import { useState, useEffect } from 'react'
 import './App.css'
+import { API_BASE_URL } from './services/api'
 import JobSeekerDashboard from './Jobseekerdashboard'
 import RecruiterDashboard from './RecruiterDashboard'
 import Profile from './profile'
@@ -48,10 +49,10 @@ function App() {
 
     try {
       const [notificationResponse, countResponse] = await Promise.all([
-        fetch('http://localhost:8080/api/notifications', {
+        fetch(`${API_BASE_URL}/notifications`, {
           headers: { Authorization: `Bearer ${token}` }
         }),
-        fetch('http://localhost:8080/api/notifications/unread-count', {
+        fetch(`${API_BASE_URL}/notifications/unread-count`, {
           headers: { Authorization: `Bearer ${token}` }
         })
       ])
@@ -71,7 +72,37 @@ function App() {
   }
 
   useEffect(() => {
-    if (isLoggedIn) loadNotifications()
+    if (!isLoggedIn) return
+    const token = localStorage.getItem('token')
+    if (!token) return
+
+    let active = true
+    ;(async () => {
+      try {
+        const [notificationResponse, countResponse] = await Promise.all([
+          fetch(`${API_BASE_URL}/notifications`, {
+            headers: { Authorization: `Bearer ${token}` }
+          }),
+          fetch(`${API_BASE_URL}/notifications/unread-count`, {
+            headers: { Authorization: `Bearer ${token}` }
+          })
+        ])
+
+        if (!notificationResponse.ok || !countResponse.ok) return
+        const notificationData = await notificationResponse.json()
+        const countData = await countResponse.json()
+        if (active) {
+          setNotifications(notificationData)
+          setUnreadCount(countData.count)
+        }
+      } catch (error) {
+        console.error('Notification error:', error)
+      }
+    })()
+
+    return () => {
+      active = false
+    }
   }, [isLoggedIn])
 
   const markAsRead = async (id) => {
@@ -79,7 +110,7 @@ function App() {
 
     try {
       const response = await fetch(
-        `http://localhost:8080/api/notifications/${id}/read`,
+        `${API_BASE_URL}/notifications/${id}/read`,
         {
           method: 'PUT',
           headers: { Authorization: `Bearer ${token}` }
@@ -106,7 +137,7 @@ function App() {
 
     try {
       const response = await fetch(
-        'http://localhost:8080/api/auth/forgot-password',
+        `${API_BASE_URL}/auth/forgot-password`,
         {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
@@ -123,7 +154,7 @@ function App() {
       } else {
         alert(message)
       }
-    } catch (error) {
+    } catch {
       alert('Something went wrong. Please try again.')
     } finally {
       setIsLoading(false)
@@ -136,7 +167,7 @@ function App() {
 
     try {
       const response = await fetch(
-        'http://localhost:8080/api/auth/reset-password',
+        `${API_BASE_URL}/auth/reset-password`,
         {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
@@ -161,7 +192,7 @@ function App() {
       } else {
         alert(message)
       }
-    } catch (error) {
+    } catch {
       alert('Something went wrong. Please try again.')
     } finally {
       setIsLoading(false)
@@ -175,7 +206,7 @@ function App() {
     try {
       if (isRegister) {
         const response = await fetch(
-          'http://localhost:8080/api/auth/register',
+          `${API_BASE_URL}/auth/register`,
           {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
@@ -208,7 +239,7 @@ function App() {
         setFormData({ ...formData, password: '' })
       } else {
         const response = await fetch(
-          'http://localhost:8080/api/auth/login',
+          `${API_BASE_URL}/auth/login`,
           {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },

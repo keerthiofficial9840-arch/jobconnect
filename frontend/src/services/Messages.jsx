@@ -15,17 +15,17 @@ function Messages() {
   const currentUserId = Number(localStorage.getItem('userId'))
 
   useEffect(() => {
-    loadUsers()
-  }, [])
-
-  const loadUsers = async () => {
-    try {
-      const result = await apiRequest('/users', 'GET', null, token)
-      setUsers(Array.isArray(result) ? result : [])
-    } catch (error) {
-      console.error('Unable to load users:', error)
+    const loadUsers = async () => {
+      try {
+        const result = await apiRequest('/users', 'GET', null, token)
+        setUsers(Array.isArray(result) ? result : [])
+      } catch (error) {
+        console.error('Unable to load users:', error)
+      }
     }
-  }
+
+    loadUsers()
+  }, [token])
 
   const loadMessages = async (user) => {
     setSelectedUser(user)

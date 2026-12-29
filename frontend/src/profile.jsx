@@ -1,6 +1,6 @@
 
 import { useEffect, useState } from 'react'
-import { apiRequest } from './services/api'
+import { API_BASE_URL, apiRequest } from './services/api'
 import './Profile.css'
 
 function Profile() {
@@ -47,7 +47,7 @@ function Profile() {
     }
 
     loadProfile()
-  }, [])
+  }, [token])
 
   // Load saved photo
   useEffect(() => {
@@ -61,7 +61,7 @@ function Profile() {
 
       try {
         const response = await fetch(
-          'http://localhost:8080/api/users/profile-photo',
+          `${API_BASE_URL}/users/profile-photo`,
           {
             headers: {
               Authorization: `Bearer ${token}`
@@ -86,7 +86,7 @@ function Profile() {
     return () => {
       if (objectUrl) URL.revokeObjectURL(objectUrl)
     }
-  }, [profile.profilePhotoUrl])
+  }, [profile.profilePhotoUrl, token])
 
   // Clean up preview URL
   useEffect(() => {
@@ -173,7 +173,7 @@ function Profile() {
       formData.append('file', photoFile)
 
       const response = await fetch(
-        'http://localhost:8080/api/users/profile-photo',
+        `${API_BASE_URL}/users/profile-photo`,
         {
           method: 'POST',
           headers: {
@@ -233,7 +233,7 @@ function Profile() {
       formData.append('file', resumeFile)
 
       const response = await fetch(
-        'http://localhost:8080/api/users/resume',
+        `${API_BASE_URL}/users/resume`,
         {
           method: 'POST',
           headers: {

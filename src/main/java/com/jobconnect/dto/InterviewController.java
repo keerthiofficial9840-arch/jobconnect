@@ -20,7 +20,11 @@ import com.jobconnect.service.InterviewService;
 
 @RestController
 @RequestMapping("/api/interviews")
-@CrossOrigin(origins = "http://localhost:5173")
+@CrossOrigin(origins = {
+    "http://localhost:3000",
+    "http://localhost:5173",
+    "https://keerthiofficial9840-arch.github.io"
+})
 public class InterviewController {
 
     private final InterviewService interviewService;

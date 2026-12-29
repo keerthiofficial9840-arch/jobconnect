@@ -55,28 +55,28 @@ function JobSeekerDashboard() {
   }
 
   // FETCH APPLIED JOBS
-  const fetchAppliedJobs = async () => {
-    try {
-      const token = localStorage.getItem('token')
-
-      const result = await apiRequest(
-        '/applications/my',
-        'GET',
-        null,
-        token
-      )
-
-      console.log('My Applications:', result)
-
-      setAppliedJobs(
-        result.map((application) => application.jobId)
-      )
-    } catch (error) {
-      console.error('Unable to fetch applied jobs:', error)
-    }
-  }
-
   useEffect(() => {
+    const fetchAppliedJobs = async () => {
+      try {
+        const token = localStorage.getItem('token')
+
+        const result = await apiRequest(
+          '/applications/my',
+          'GET',
+          null,
+          token
+        )
+
+        console.log('My Applications:', result)
+
+        setAppliedJobs(
+          result.map((application) => application.jobId)
+        )
+      } catch (error) {
+        console.error('Unable to fetch applied jobs:', error)
+      }
+    }
+
     fetchAppliedJobs()
   }, [])
 

@@ -1,6 +1,6 @@
 
 import { useEffect, useState } from 'react'
-import { apiRequest } from './services/api'
+import { API_BASE_URL, apiRequest } from './services/api'
 import './RecruiterApplications.css'
 
 function RecruiterApplications() {
@@ -117,7 +117,7 @@ function RecruiterApplications() {
       const token = localStorage.getItem('token')
 
       const response = await fetch(
-        `http://localhost:8080/api/applications/${applicationId}/resume`,
+        `${API_BASE_URL}/applications/${applicationId}/resume`,
         {
           method: 'GET',
           headers: {

@@ -14,7 +14,11 @@ import com.jobconnect.PasswordResetService;
 
 @RestController
 @RequestMapping("/api/auth")
-@CrossOrigin(origins = "http://localhost:5173")
+@CrossOrigin(origins = {
+    "http://localhost:3000",
+    "http://localhost:5173",
+    "https://keerthiofficial9840-arch.github.io"
+})
 public class PasswordResetController {
 
     private final PasswordResetService passwordResetService;
