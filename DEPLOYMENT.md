@@ -86,10 +86,14 @@ If you instead choose a native Java runtime (not Docker), use Build Command `./m
 
 Set `BACKEND=https://<backend>.onrender.com` and `FRONTEND=https://<frontend>.onrender.com`.
 
+> **Opening the backend root URL (`https://<backend>.onrender.com/`) returns HTTP 401 `{"message":"Authentication required"}` by design.** There is no endpoint mapped to `/`, and every path other than `/actuator/health`, `/api/auth/**`, and `GET /api/jobs/**` requires a Bearer JWT. Always check **`$BACKEND/actuator/health`** for backend status; the frontend is served separately at `$FRONTEND`.
+
 ```bash
-# Health check (Render uses /actuator/health)
+# Health check (Render uses /actuator/health; public, no JWT required)
 curl -i "$BACKEND/actuator/health"
-# expected: {"status":"UP"}
+# expected: 200 {"groups":["liveness","readiness"],"status":"UP"}
+# If the database is unreachable at runtime, Actuator's db health indicator
+# makes this return 503 {"status":"DOWN"} (details are hidden from the public).
 
 # CORS preflight from the deployed frontend
 curl -i -X OPTIONS "$BACKEND/api/auth/login" \
@@ -159,6 +163,17 @@ Then open `$FRONTEND` in a browser and smoke-test:
 - **SMTP**: Render blocks outbound ports 25/465/587, and this project does not configure a mail sender. Password reset therefore remains console-token based (unchanged from the existing feature).
 - **No Render Free Postgres was used**: Render's free Postgres expires after 30 days and deletes data, whereas TiDB Cloud Starter has no expiry.
 
+### Health-check troubleshooting
+
+| Symptom | Cause / fix |
+|---|---|
+| `401 {"message":"Authentication required"}` at the backend root `/` | Expected: root is not a public endpoint. Use `/actuator/health`. |
+| `503` with empty body right after idle | Render Free instance is waking up (~1 minute). Retry. |
+| `503 {"status":"DOWN"}` at `/actuator/health` | Actuator's `db` health indicator cannot reach TiDB. Verify `SPRING_DATASOURCE_URL/USERNAME/PASSWORD`, TLS parameters, and that TiDB Cloud firewall allows `0.0.0.0/0` (Render Free has no static IP). Check Render logs for the underlying JDBC error. |
+| Deploy fails immediately with `Failed to bind properties under 'spring.datasource.hikari.connection'` | Database unreachable during startup. Fix the TiDB credentials/firewall, then manually redeploy. |
+
+Run `./mvnw test` locally to verify the public health endpoint, active database health contributor, and protected endpoint rules without touching any real database (tests use in-memory H2).
+
 ---
 
 ## 5. Local development
@@ -173,6 +188,6 @@ Then open `$FRONTEND` in a browser and smoke-test:
 - Passwords are hashed with **BCrypt** (existing `SecurityConfig`).
 - JWT signing secret comes only from `APP_JWT_SECRET` (no hardcoded secret in tracked files).
 - CORS origins come from `CORS_ALLOWED_ORIGINS` (no hardcoded production origins in controllers).
-- `/api/auth/**`, `/actuator/health`, and `GET /api/jobs/**` are public; all other endpoints require a valid JWT.
+- `/api/auth/**`, `/actuator/health`, and `GET /api/jobs/**` are public; all other endpoints require a valid JWT. `JwtAuthenticationFilter` explicitly skips `/actuator/health` and CORS preflight.
 - Request DTOs are validated with Bean Validation; global exception handling returns clean JSON errors (400/401/403/404/409) without stack traces.
 - `.gitignore` excludes `.env`, `.env.*`, `uploads/`, `target/`, and `frontend/node_modules/`; never commit real credentials.

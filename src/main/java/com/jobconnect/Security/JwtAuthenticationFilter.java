@@ -33,6 +33,22 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
     }
 
     @Override
+    protected boolean shouldNotFilter(HttpServletRequest request) {
+
+        String path = request.getRequestURI();
+        String contextPath = request.getContextPath();
+        if (contextPath != null && !contextPath.isEmpty()
+                && path != null && path.startsWith(contextPath)) {
+            path = path.substring(contextPath.length());
+        }
+
+        // Never run JWT authentication for the public health endpoint or CORS preflight.
+        return "OPTIONS".equalsIgnoreCase(request.getMethod())
+                || "/actuator/health".equals(path)
+                || (path != null && path.startsWith("/actuator/health/"));
+    }
+
+    @Override
     protected void doFilterInternal(
             HttpServletRequest request,
             HttpServletResponse response,
