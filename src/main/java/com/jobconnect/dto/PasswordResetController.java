@@ -4,7 +4,6 @@ package com.jobconnect.dto;
 import java.util.Map;
 
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -14,12 +13,6 @@ import com.jobconnect.PasswordResetService;
 
 @RestController
 @RequestMapping("/api/auth")
-@CrossOrigin(originPatterns = {
-    "http://localhost:3000",
-    "http://localhost:5173",
-    "https://keerthiofficial9840-arch.github.io",
-    "https://*.vercel.app"
-})
 public class PasswordResetController {
 
     private final PasswordResetService passwordResetService;
@@ -33,6 +26,13 @@ public class PasswordResetController {
 
         try {
             String email = request.get("email");
+
+            if (email == null || email.isBlank() ||
+                    !email.matches("^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$")) {
+                return ResponseEntity.badRequest().body(
+                    Map.of("message", "Valid email is required")
+                );
+            }
 
             passwordResetService.createResetToken(email);
 

@@ -5,7 +5,6 @@ import java.util.List;
 
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
-import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -17,14 +16,10 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.jobconnect.JobService;
 
+import jakarta.validation.Valid;
+
 @RestController
 @RequestMapping("/api/jobs")
-@CrossOrigin(originPatterns = {
-        "http://localhost:3000",
-        "http://localhost:5173",
-        "https://keerthiofficial9840-arch.github.io",
-        "https://*.vercel.app"
-})
 public class JobController {
 
     private final JobService jobService;
@@ -36,7 +31,7 @@ public class JobController {
     // Create Job
     @PostMapping
     public ResponseEntity<JobResponse> createJob(
-            @RequestBody JobRequest request,
+            @Valid @RequestBody JobRequest request,
             Authentication authentication) {
 
         return ResponseEntity.ok(

@@ -7,7 +7,6 @@ import java.util.Optional;
 import java.util.UUID;
 
 import org.springframework.security.core.Authentication;
-import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -23,12 +22,6 @@ import com.jobconnect.entity.User;
 
 @RestController
 @RequestMapping("/api/company-profile")
-@CrossOrigin(originPatterns = {
-    "http://localhost:3000",
-    "http://localhost:5173",
-    "https://keerthiofficial9840-arch.github.io",
-    "https://*.vercel.app"
-})
 public class CompanyProfileController {
 
     private final CompanyProfileRepository companyProfileRepository;
@@ -58,6 +51,18 @@ public class CompanyProfileController {
     public CompanyProfile saveProfile(
             @RequestBody CompanyProfile profile,
             Authentication authentication) {
+
+        if (profile.getCompanyName() != null &&
+                profile.getCompanyName().length() > 200) {
+            throw new IllegalArgumentException(
+                    "Company name must be at most 200 characters");
+        }
+
+        if (profile.getAboutCompany() != null &&
+                profile.getAboutCompany().length() > 2000) {
+            throw new IllegalArgumentException(
+                    "About company must be at most 2000 characters");
+        }
 
         User user = getLoggedInUser(authentication);
 

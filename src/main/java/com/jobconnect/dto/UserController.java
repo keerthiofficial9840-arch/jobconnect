@@ -17,7 +17,6 @@ import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
-import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
@@ -32,12 +31,6 @@ import com.jobconnect.entity.User;
 
 @RestController
 @RequestMapping("/api/users")
-@CrossOrigin(originPatterns = {
-    "http://localhost:3000",
-    "http://localhost:5173",
-    "https://keerthiofficial9840-arch.github.io",
-    "https://*.vercel.app"
-})
 public class UserController {
 
     private final UserRepository userRepository;
@@ -63,12 +56,34 @@ public class UserController {
             @RequestBody Map<String, String> request,
             Authentication authentication) {
 
+        String fullname = request.get("fullname");
+        String phone = request.get("phone");
+        String location = request.get("location");
+
+        if (fullname == null || fullname.isBlank() || fullname.length() > 100) {
+            return ResponseEntity.badRequest().body(
+                    Map.of("message", "Full name (1-100 characters) is required")
+            );
+        }
+
+        if (phone != null && phone.length() > 30) {
+            return ResponseEntity.badRequest().body(
+                    Map.of("message", "Phone must be at most 30 characters")
+            );
+        }
+
+        if (location != null && location.length() > 120) {
+            return ResponseEntity.badRequest().body(
+                    Map.of("message", "Location must be at most 120 characters")
+            );
+        }
+
         User user = userRepository.findByEmail(authentication.getName())
                 .orElseThrow(() -> new RuntimeException("User not found"));
 
-        user.setfullname(request.get("fullname"));
-        user.setphone(request.get("phone"));
-        user.setLocation(request.get("location"));
+        user.setfullname(fullname);
+        user.setphone(phone);
+        user.setLocation(location);
 
         User updatedUser = userRepository.save(user);
 

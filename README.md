@@ -34,6 +34,8 @@ JobConnect is a full-stack job portal application developed using React and Spri
 
 ## ⚙️ How to Run the Project
 
+For free cloud deployment (Render Static Site + Render Free Web Service + TiDB Cloud Starter), see [DEPLOYMENT.md](DEPLOYMENT.md). Environment variable templates are in [.env.example](.env.example).
+
 ### Frontend
 ```bash
 cd frontend
