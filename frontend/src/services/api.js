@@ -1,6 +1,9 @@
 
-export const API_BASE_URL =
+const rawApiBaseUrl =
   import.meta.env.VITE_API_BASE_URL || 'http://localhost:8080/api'
+
+// Normalize to avoid double slashes and accidental ".../api/api/..." paths.
+export const API_BASE_URL = rawApiBaseUrl.replace(/\/+$/, '')
 
 export async function apiRequest(
   endpoint,
@@ -23,7 +26,9 @@ export async function apiRequest(
     headers['Authorization'] = `Bearer ${authToken}`
   }
 
-  const response = await fetch(`${API_BASE_URL}${endpoint}`, {
+  const normalizedEndpoint = endpoint.startsWith('/') ? endpoint : `/${endpoint}`
+
+  const response = await fetch(`${API_BASE_URL}${normalizedEndpoint}`, {
     method,
     headers,
     body:

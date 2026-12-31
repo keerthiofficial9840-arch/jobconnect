@@ -24,7 +24,7 @@ services:
       - key: APP_JWT_EXPIRATION
         value: "86400000"
       - key: CORS_ALLOWED_ORIGINS
-        value: https://jobconnect-frontend.onrender.com,http://localhost:5173,http://localhost:3000
+        value: https://jobconnect-frontend-pzjs.onrender.com,https://jobconnect-frontend-eomw.onrender.com,http://localhost:5173,http://localhost:3000
 
   - type: web
     name: jobconnect-frontend
@@ -36,7 +36,7 @@ services:
       - key: NODE_VERSION
         value: "22"
       - key: VITE_API_BASE_URL
-        value: https://jobconnect-backend.onrender.com/api
+        value: https://jobconnect-backend-eomw.onrender.com/api
     routes:
       - type: rewrite
         source: /*
